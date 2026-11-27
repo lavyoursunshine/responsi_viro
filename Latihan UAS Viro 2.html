@@ -1,0 +1,168 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Latihan UAS Viro</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--bg:#fff0f5;--cd:#fff;--tx:#5a2a3c;--pk:#ff9ec4;--pd:#e0508a;--ok:#c8f2d8;--no:#ffd0d6;--ln:#ffc6dc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#2b1620;--cd:#3a1f2c;--tx:#ffe3ee;--pk:#c4527f;--pd:#ff8fbd;--ok:#2d5a42;--no:#6a2b3a;--ln:#6b3348}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:'Nunito','Segoe UI',system-ui,sans-serif;padding:12px}
+main{max-width:720px;margin:auto}h1{text-align:center;margin:6px 0;font-size:1.5rem}
+.bar,.card{background:var(--cd);border:2px solid var(--ln);border-radius:20px;padding:12px;margin:10px 0;box-shadow:0 4px 0 var(--ln)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select{border:2px solid var(--ln);border-radius:12px;padding:6px;background:var(--cd);color:var(--tx);font:inherit}
+.grid{display:flex;flex-wrap:wrap;gap:5px}.grid b{width:30px;height:30px;border-radius:50%;background:var(--bg);border:2px solid var(--ln);display:grid;place-items:center;font-size:.75rem;cursor:pointer}
+.grid b.ok{background:var(--ok)}.grid b.no{background:var(--no)}.grid b.cur{outline:3px solid var(--pd)}
+.tag{background:var(--pk);color:#fff;border-radius:99px;padding:3px 12px;font-size:.8rem;font-weight:700}
+.q{font-size:1.05rem;line-height:1.6;margin:12px 0}
+.o,.go,.gh{display:block;width:100%;text-align:left;margin:7px 0;padding:10px 14px;border-radius:14px;border:2px solid var(--ln);background:var(--cd);color:var(--tx);font:inherit;cursor:pointer}
+.o:hover:not(:disabled){background:var(--bg);border-color:var(--pd)}.o.ok{background:var(--ok)}.o.no{background:var(--no)}.o.sel{background:var(--bg);border-color:var(--pd)}
+.go{background:var(--pd);color:#fff;text-align:center;font-weight:700;border-color:var(--pd)}.gh{text-align:center}
+.ex{border-radius:14px;padding:10px 14px;margin-top:12px;line-height:1.55}.ex.g{background:var(--ok)}.ex.b{background:var(--no)}
+.nv{display:flex;gap:8px}.nv button{flex:1;padding:10px;border-radius:14px;border:2px solid var(--pd);background:var(--pk);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.pl{display:flex;gap:4px;justify-content:center;margin:10px 0;overflow-x:auto}.pl div{text-align:center}.pl small{display:block;font-size:.7rem}
+.w{display:block;width:24px;height:24px;border-radius:50%;border:2px solid #b94a6e;margin:auto;position:relative}
+.ag{background:radial-gradient(#f9a8c0,#f4c5d3)}.bt{background:#fff5f8}.bt:after{content:"";position:absolute;inset:7px;border-radius:50%;background:#b01c4a}
+</style></head><body><main>
+<h1>🌸 Latihan UAS Virologi 🦠</h1>
+<div class="bar"><select id="md"><option>Runtut</option><option>Acak</option></select><select id="ft"></select><select id="fm"></select><span id="sc"></span></div>
+<div class="bar grid" id="gr"></div><div class="card" id="app"></div>
+<div class="nv"><button onclick="go(c-1)">⬅ Sebelumnya</button><button onclick="go(c+1)">Berikutnya ➡</button></div>
+</main><script>
+const $=id=>document.getElementById(id);
+const T={mcq:'Pilihan Ganda',tf:'Benar-Salah',rs:'Alasan-Pernyataan',dd:'Dropdown',plate:'Gambar Plate',ord:'Urutan (drag box)',calc:'Hitungan'};
+const MM=['PCR','ELISA','TAB','HA/HI/AGPT'];
+const RS=['S1 benar, S2 benar, dan berhubungan','S1 benar, S2 benar, tetapi tidak berhubungan','S1 benar, S2 salah','S1 salah, S2 benar','S1 dan S2 sama-sama salah'];
+const Q=[];const P=(m,t,q,o,a,e,x)=>Q.push({m,t,q,o:t=='tf'?['Benar','Salah']:t=='rs'?RS:o,a,e,x});
+const PL='Lingkaran merah muda penuh = aglutinasi; titik merah kecil = endapan (button). Sumuran 12 = kontrol eritrosit.';
+// PCR
+P('PCR','mcq','Urutan yang benar pada ekstraksi spin column adalah ...',['Lisis, binding, washing, elution','Lisis, washing, binding, elution','Binding, lisis, washing, elution','Lisis, binding, elution, washing'],0,'DNA/RNA dilepas dulu dari sel (lisis), diikat di membran silika (binding), dicuci agar murni (washing), baru dilepas ke tabung (elution).');
+P('PCR','mcq','Suhu annealing yang terlalu rendah paling mungkin menyebabkan ...',['Primer sulit menempel sehingga produk sedikit','Primer menempel nonspesifik sehingga muncul amplifikasi yang tidak diinginkan','Taq polymerase rusak','dsDNA tidak terpisah'],1,'Pada suhu rendah primer menempel pada sekuens yang tidak sepenuhnya komplementer. Suhu terlalu tinggi justru membuat produk sedikit atau tidak ada.');
+P('PCR','calc','Satu molekul DNA target diamplifikasi dengan efisiensi ideal selama 5 siklus. Jumlah salinannya adalah ...',['10','25','32','64'],2,'Jumlah DNA = 2^n = 2^5 = 32.');
+P('PCR','tf','Elongasi pada PCR berlangsung pada suhu 94-95 °C.',0,1,'Salah. 94-95 °C adalah denaturasi. Elongasi terjadi pada 68-72 °C, dikerjakan DNA polymerase.');
+P('PCR','dd','Virus RNA seperti ND dideteksi dengan @ yang memakai enzim @ untuk mengubah RNA menjadi cDNA.',[['PCR biasa','RT-PCR','Nested PCR'],['reverse transcriptase','Taq polymerase','helikase']],[1,0],'RT-PCR dipakai bila target RNA. Reverse transcriptase membentuk cDNA sebelum diamplifikasi.');
+P('PCR','mcq','Gel agarose yang paling cocok untuk memisahkan fragmen 50-2.000 pb adalah ...',['0,7%','1%','2%','0,5%'],2,'Makin pekat gel, makin cocok untuk fragmen kecil. Gel 2% memisahkan sekitar 50-2.000 pb.');
+P('PCR','ord','Susun prosedur PCR dari awal sampai akhir.',['Ekstraksi DNA/RNA','Mastermix','Running di thermal cycler','Elektroforesis'],0,'Alur: ekstraksi, mastermix (di PCR chamber), running, elektroforesis.');
+P('PCR','mcq','Kontrol negatif PCR menunjukkan pita pada gel. Interpretasi yang paling tepat adalah ...',['Semua sampel pasti positif','Kemungkinan terjadi kontaminasi','Gel terlalu pekat','Suhu denaturasi kurang'],1,'Kontrol negatif tanpa template tidak boleh berpita. Adanya pita menandakan kontaminasi.');
+P('PCR','rs','S1: Pada PCR tidak diperlukan enzim helikase.|S2: Pemisahan untai DNA dilakukan oleh panas pada tahap denaturasi.',0,0,'Keduanya benar dan berhubungan. Panas 94-95 °C memutus ikatan hidrogen sehingga helikase tidak diperlukan.');
+P('PCR','mcq','Untuk running yang lama dengan fragmen kecil dan pita lebih tajam, buffer yang lebih sesuai adalah ...',['TAE','TBE','PBS','Aquades'],1,'TBE memiliki daya sangga lebih tinggi dan stabil untuk running lama. TAE lebih mudah habis dayanya.');
+// ELISA
+P('ELISA','ord','Susun tahapan ELISA.',['Coating','Blocking','Detection (immunoprobe)','Read result (substrat dan pembacaan)'],0,'Blocking menutup permukaan kosong sebelum detection supaya tidak ada background atau positif palsu.');
+P('ELISA','tf','Pada competitive ELISA, warna yang makin pekat berarti antigen sampel makin banyak.',0,1,'Salah. Pada competitive hasilnya terbalik. Warna makin pudar berarti antigen sampel makin banyak.');
+P('ELISA','calc','OD kontrol negatif 0,20, kontrol positif 1,20, dan sampel 0,70. Nilai S/P ratio adalah ...',['0,42','0,50','0,58','0,70'],1,'S/P = (0,70 - 0,20) / (1,20 - 0,20) = 0,50.');
+P('ELISA','rs','S1: Pada competitive ELISA, warna makin pudar menunjukkan antigen sampel makin banyak.|S2: Antigen sampel merebut tempat ikatan sehingga antibodi berenzim yang menempel berkurang.',0,0,'Keduanya benar dan S2 menjelaskan S1.');
+P('ELISA','dd','Microplate ELISA berbahan @ dan dibaca oleh ELISA reader pada panjang gelombang sekitar @ nm.',[['polystyrene','kaca','silika'],['450 atau 650','280','94']],[0,0],'Plate polystyrene bersifat hidrofobik sehingga mengikat protein. Pembacaan OD umumnya pada 450 atau 650 nm.');
+P('ELISA','mcq','Jenis ELISA dengan spesifisitas sekitar 3-5x lebih tinggi dibanding direct dan indirect adalah ...',['Direct','Indirect','Sandwich','Competitive'],2,'Sandwich memakai capture antibody dan detection antibody sehingga antigen "diapit", lebih spesifik tetapi lebih mahal.');
+// TAB
+P('TAB','mcq','Pasangan rute inokulasi yang benar adalah ...',['ND: CAM; Pox: allantois','ND: rongga allantois; Pox: CAM','ND: yolk; Pox: amnion','ND: intracerebral; Pox: CAM'],1,'ND diinokulasi ke rongga allantois (10-12 hari). Pox ke CAM (10-13 hari) dan menimbulkan pock.');
+P('TAB','mcq','Inokulan pada TAB harus berupa vaksin hidup yang dilemahkan, bukan antigen mati, karena ...',['Antigen mati terlalu mahal','Virus perlu bereplikasi di sel hidup embrio','Vaksin hidup bebas bakteri','Antigen mati merusak cangkang'],1,'Virus adalah parasit obligat intraseluler. Virus mati tidak bereplikasi sehingga tidak terjadi propagasi.');
+P('TAB','mcq','Tujuan utama chilling TAB sebelum panen adalah ...',['Mempercepat replikasi virus','Embrio mati dan pembuluh darah vasokonstriksi sehingga cairan lebih jernih dan tidak berdarah','Mensterilkan cangkang','Menambah titer virus'],1,'Chilling 12-24 jam juga mencegah telur membusuk.');
+P('TAB','ord','Susun urutan persiapan dan desinfeksi sebelum inokulasi.',['Candling dan tandai air sac serta kepala embrio','Oles alkohol 70%','Oles povidone-iodine sirkuler dari dalam ke luar','Lubangi cangkang dengan alat steril','Inokulasi lalu tutup parafin'],0,'Desinfeksi mencegah kontaminasi bakteri atau jamur. Alat pelubang harus steril.');
+P('TAB','rs','S1: Pada inokulasi Pox, udara di air sac dihisap lebih dulu.|S2: Penghisapan membentuk rongga udara buatan di lateral sehingga CAM turun dan inokulan bisa disuntikkan ke CAM.',0,0,'Keduanya benar dan berhubungan.');
+P('TAB','tf','Infeksi fowl pox pada TAB selalu mematikan embrio dalam waktu 5 hari.',0,1,'Salah. Pox menimbulkan lesi pada CAM tetapi embrio tidak mati. Embrio mati terjadi pada ND.');
+P('TAB','dd','Setelah inokulasi, TAB diinkubasi pada 37 °C selama @ hari untuk ND dan @ hari untuk Pox.',[['3','5','7'],['3','5','7']],[0,1],'ND 3 hari, Pox 5 hari.');
+P('TAB','calc','Satu organ digerus (1 g) dan ditambah PBS rasio 1 : 5. Untuk 2 g organ, PBS yang dibutuhkan adalah ...',['2 mL','5 mL','10 mL','15 mL'],2,'Rasio 1 : 5, jadi 2 g x 5 = 10 mL PBS.');
+P('TAB','mcq','Telur yang bebas dari antibodi tertentu saja disebut ...',['SPF','SAN','Germ free','Telur konsumsi'],1,'SAN (Specific Antibody Negative). SPF bebas lebih dari 30 patogen spesifik. Germ free bebas 100% agen infeksi.');
+// HA HI AGPT
+P('HA/HI/AGPT','plate','Plate HA berikut. '+PL+' Titer HA adalah ...',['2^5 = 32 HAU','2^6 = 64 HAU','2^7 = 128 HAU','2^12 HAU'],1,'Sumuran terakhir yang beraglutinasi adalah nomor 6, jadi HA = 2^6 = 64 HAU.','AAAAAABBBBBB');
+P('HA/HI/AGPT','plate','Plate HA berikut. '+PL+' Titer HA adalah ...',['2^7 = 128 HAU','2^8 = 256 HAU','2^9 = 512 HAU','2^4 = 16 HAU'],1,'Sumuran terakhir beraglutinasi adalah 8, jadi HA = 2^8 = 256 HAU.','AAAAAAAABBBB');
+P('HA/HI/AGPT','plate','Plate HI lambat berikut. '+PL+' Titer HI (rumus 2^(n-1)) adalah ...',['2^8','2^7 = 128','2^9','2^4'],1,'Sumuran terakhir berupa endapan adalah 8, jadi HI = 2^(8-1) = 2^7 = 128. Sumuran 1 hanya berisi serum dan PBS tanpa antigen.','BBBBBBBBAAAB');
+P('HA/HI/AGPT','rs','S1: Pada uji HI, serum yang mengandung antibodi spesifik menghasilkan endapan eritrosit.|S2: Antibodi mengikat hemaglutinin virus sehingga virus tidak dapat mengikat sialic acid RBC.',0,0,'Keduanya benar dan berhubungan.');
+P('HA/HI/AGPT','tf','Pro-zone pada AGPT terjadi karena antigen berlebih.',0,1,'Salah. Pro-zone adalah antibodi berlebih. Post-zone adalah antigen berlebih.');
+P('HA/HI/AGPT','dd','HA lambat dilusi bertingkat sampai sumuran @, sedangkan sumuran 12 berfungsi sebagai kontrol @.',[['10','11','12'],['eritrosit','antigen','serum']],[1,0],'Sumuran 12 tanpa antigen untuk memastikan eritrosit sendiri tidak beraglutinasi.');
+P('HA/HI/AGPT','calc','PCV eritrosit pekat 80%. Untuk membuat 10 mL eritrosit 1% diperlukan eritrosit pekat sebanyak ...',['0,125 mL','0,8 mL','1,25 mL','8 mL'],0,'V1 = (1% x 10 mL) / 80% = 0,125 mL, ditambah PBS 9,875 mL.');
+P('HA/HI/AGPT','ord','Susun urutan HI lambat.',['PBS 25 µL di tiap sumuran','Serum anti NDV sumuran 1, dilusi sampai sumuran 10','Antigen ND 4 HAU sumuran 2-11, tunggu 30 menit','Tambah eritrosit 1% sumuran 1-12','Baca setelah kontrol eritrosit mengendap'],0,'Antibodi diberi waktu mengikat antigen sebelum eritrosit ditambahkan.');
+P('HA/HI/AGPT','mcq','Pada AGPT untuk mendeteksi antibodi, sumuran tengah berisi ...',['Serum sampel','Antigen (vaksin ND)','Serum anti NDV','Cairan allantois sampel'],1,'Deteksi antibodi: tengah antigen, kiri serum sampel, kanan serum anti NDV (kontrol). Deteksi antigen sebaliknya.');
+P('HA/HI/AGPT','mcq','Pada HI cepat, ditunggu 15 menit sebelum eritrosit ditambahkan agar ...',['Eritrosit mengendap','Antibodi serum sempat mengikat hemaglutinin virus','Virus mati','Serum mengering'],1,'Antibodi harus lebih dulu menetralisir hemaglutinin sebelum bertemu eritrosit.');
+P('PCR','mcq','Primer forward dan reverse didesain untuk ...',['Menempel pada sisi yang mengapit region target','Memotong DNA target','Menyintesis dNTP','Mengikat Taq polymerase'],0,'Primer 18-25 pb menempel di kedua sisi region yang diamplifikasi.');
+P('PCR','rs','S1: Taq polymerase tidak rusak saat denaturasi 94-95 °C.|S2: Taq berasal dari Thermus aquaticus yang hidup di air panas.',0,0,'Keduanya benar dan berhubungan.');
+P('PCR','calc','Fragmen target 1.500 pb dan kecepatan Taq 30 detik per 500 pb. Waktu ekstensi minimal adalah ...',['30 detik','60 detik','90 detik','150 detik'],2,'1.500/500 = 3 x 30 detik = 90 detik.');
+P('PCR','tf','Pada mastermix, template ditambahkan lebih dulu sebelum komponen lain dibagi ke tabung.',0,1,'Salah. Mastermix dibagi ke tabung dahulu, template ditambahkan setelahnya.');
+P('PCR','mcq','Pita sangat rendah dan menyebar di dasar gel paling mungkin menunjukkan ...',['Primer dimer','Kontrol positif','Fragmen besar','Gel terlalu encer'],0,'Primer dimer berukuran sangat kecil sehingga bermigrasi paling jauh.');
+P('PCR','rs','S1: DNA bergerak dari katoda ke anoda saat elektroforesis.|S2: DNA bermuatan negatif.',0,0,'Muatan negatif membuat DNA tertarik ke kutub positif.');
+P('PCR','mcq','Mastermix dikerjakan di PCR chamber terutama untuk ...',['Mempercepat reaksi','Mencegah kontaminasi DNase/RNase dan DNA asing','Menaikkan suhu annealing','Mengikat primer'],1,'Area bersih menjaga reaksi tetap steril.');
+P('PCR','dd','Denaturasi pada @ °C, annealing pada @ °C, dan ekstensi pada @ °C.',[['94-95','50-65','68-72'],['94-95','50-65','68-72'],['94-95','50-65','68-72']],[0,1,2],'Denaturasi memisahkan untai, annealing menempelkan primer, ekstensi membentuk untai baru.');
+P('ELISA','mcq','Kelebihan direct ELISA dibanding indirect adalah ...',['Sinyal lebih teramplifikasi','Tanpa antibodi sekunder sehingga cross-reactivity minim','Lebih sensitif','Cocok untuk antigen kecil'],1,'Direct memakai satu antibodi berenzim. Kekurangannya amplifikasi sinyal minimal.');
+P('ELISA','rs','S1: Blocking dilakukan sebelum detection.|S2: Permukaan plate yang kosong dapat mengikat komponen lain sehingga background tinggi.',0,0,'Blocking mencegah positif palsu.');
+P('ELISA','calc','Pada competitive ELISA, OD kontrol negatif 1,0 dan OD sampel 0,4. Persen inhibisi adalah ...',['40%','60%','150%','2,5%'],1,'(1 - 0,4/1,0) x 100% = 60%.');
+P('ELISA','mcq','Jenis ELISA yang dapat dipakai untuk antigen molekul kecil adalah ...',['Direct','Indirect','Sandwich','Competitive'],3,'Antigen kecil sulit diapit dua antibodi sehingga dipakai competitive.');
+P('ELISA','tf','Plate ELISA bermuatan positif sehingga dapat menjadi tempat menempelnya antibodi atau antigen yang bermuatan negatif.',0,0,'Benar sesuai prinsip coating.');
+P('TAB','mcq','Lesi berupa pock pada telur berembrio terbentuk pada ...',['Rongga allantois','CAM','Yolk sac','Amnion'],1,'Fowl pox memperlihatkan pock putih keabu-abuan pada CAM.');
+P('TAB','rs','S1: Telur di-chilling sebelum panen.|S2: Pembuluh darah vasokonstriksi sehingga panen tidak berdarah dan cairan lebih jernih.',0,0,'S2 menjelaskan S1.');
+P('TAB','tf','Virus dapat diinokulasi pada telur infertil atau embrio mati.',0,1,'Salah. Virus membutuhkan sel hidup untuk bereplikasi.');
+P('TAB','mcq','Isolasi virus rabies pada TAB dilakukan melalui rute ...',['Intracerebral, umur 8-13 hari','CAM, umur 10-13 hari','Yolk, umur 6-8 hari','Amnion, umur 9-13 hari'],0,'Penyuntikan di bagian kepala embrio.');
+P('TAB','mcq','Hasil panen yang dikoleksi pada TAB terinfeksi Pox adalah ...',['Cairan allantois','Membran CAM','Yolk','Otak embrio'],1,'CAM digunting bulat untuk melihat lesi. Cairan allantois untuk ND.');
+P('TAB','ord','Susun langkah panen virus.',['Chilling 12-24 jam','Desinfeksi kutub tumpul','Pecahkan kerabang','Tekan embrio dan hisap cairan allantois','Cek kontaminasi lalu simpan -20 °C'],0,'Cairan dihisap dengan spuit 5 mL.');
+P('TAB','dd','Suspensi virus ditambah penisilin @ IU/mL lalu disentrifus @ rpm selama 10 menit.',[['10.000','100','500'],['3.000','300','30.000']],[0,0],'Supernatan dipindah lalu diinkubasi 37 °C selama 3 jam.');
+P('TAB','mcq','Ciri embrio hidup saat candling adalah ...',['Pembuluh darah jelas dan ada gerakan','Garis hitam mengendap','Pembuluh darah putus-putus','Tidak ada respon cahaya'],0,'Embrio mati menunjukkan pembuluh gelap putus-putus.');
+P('HA/HI/AGPT','plate','Plate HA. '+PL+' Titer HA adalah ...',['2^4','2^5 = 32 HAU','2^6','2^12'],1,'Sumuran terakhir beraglutinasi 5, jadi 2^5 = 32.','AAAAABBBBBBB');
+P('HA/HI/AGPT','plate','Plate HA. '+PL+' Titer HA adalah ...',['2^9','2^10 = 1.024 HAU','2^11','2^12'],1,'Aglutinasi terakhir pada sumuran 10, jadi 2^10 = 1.024.','AAAAAAAAAABB');
+P('HA/HI/AGPT','plate','Plate HI (rumus 2^(n-1)). '+PL+' Titer HI adalah ...',['2^9','2^8 = 256','2^10','2^2'],1,'Endapan terakhir pada sumuran 9, jadi 2^(9-1) = 256.','BBBBBBBBBAAB');
+P('HA/HI/AGPT','plate','Plate HI (rumus 2^(n-1)). '+PL+' Titer HI adalah ...',['2^7','2^6 = 64','2^5','2^4'],1,'Endapan terakhir pada sumuran 7, jadi 2^6 = 64.','BBBBBBBAAAAB');
+P('HA/HI/AGPT','plate','Plate HA berikut. '+PL+' Interpretasi yang tepat adalah ...',['Titer 2^12','Uji tidak valid karena kontrol eritrosit beraglutinasi','Titer 2^11','Semua sumuran negatif'],1,'Kontrol eritrosit (sumuran 12) harus mengendap. Bila beraglutinasi, hasil tidak dapat dibaca.','AAAAAAAAAAAA');
+P('HA/HI/AGPT','rs','S1: Pada HI lambat titer dihitung dengan 2^(n-1).|S2: Sumuran 1 berisi serum dan PBS tanpa antigen.',0,0,'Karena itu nomor sumuran dikurangi 1. Rumus mengikuti protokol.');
+P('HA/HI/AGPT','tf','Antigen 4 HAU dipakai pada HI agar jumlah virus tetap sehingga hambatan antibodi dapat dibandingkan.',0,0,'Benar.');
+P('HA/HI/AGPT','mcq','Garis presipitasi yang saling menyilang pada AGPT menunjukkan pola ...',['Identical','Partially identical','Nonidentical','Pro-zone'],2,'Antibodi mengenali antigen berbeda tanpa epitope yang sama.');
+P('HA/HI/AGPT','mcq','Garis menyatu disertai taji (spur) menunjukkan pola ...',['Identical','Partially identical','Nonidentical','Post-zone'],1,'Satu antigen memiliki epitope tambahan.');
+P('HA/HI/AGPT','calc','Titer HA 64 HAU. Untuk memperoleh antigen 4 HAU, pengenceran yang dibutuhkan adalah ...',['4 kali','16 kali','32 kali','64 kali'],1,'64 / 4 = 16 kali.');
+P('HA/HI/AGPT','rs','S1: AGPT kurang sensitif dibanding ELISA.|S2: AGPT bersifat kualitatif dan bergantung pada presipitat yang terlihat mata.',0,0,'S2 menjelaskan S1.');
+P('HA/HI/AGPT','mcq','Eritrosit dicuci 3x dengan PBS terutama untuk ...',['Menambah titer','Menghilangkan plasma dan buffy coat','Mengencerkan virus','Membekukan darah'],1,'Buffy coat berisi leukosit dan platelet.');
+P('HA/HI/AGPT','dd','Kelompok 1, 3, 5 menguji @ dan kelompok 2, 4, 6 menguji @ pada AGPT.',[['antigen','antibodi'],['antigen','antibodi']],[0,1],'Pembagian sesuai petunjuk praktikum.');
+P('HA/HI/AGPT','mcq','Famili virus yang memiliki hemaglutinin dan dapat menghemaglutinasi RBC adalah ...',['Orthomyxoviridae','Herpesviridae','Flaviviridae','Reoviridae'],0,'Juga Paramyxoviridae, Adenoviridae, Parvoviridae, Togaviridae.');
+P('PCR','mcq','Suhu annealing yang terlalu tinggi paling mungkin menyebabkan ...',['Amplifikasi nonspesifik','Primer sulit menempel sehingga produk sedikit atau tidak ada','Taq polymerase teraktivasi berlebihan','Pita ganda pada gel'],1,'Primer sulit menempel pada suhu terlalu tinggi.');
+P('PCR','rs','S1: Elongasi dilakukan oleh template.|S2: DNA polymerase membaca template dan membentuk untai komplementer.',0,3,'S1 salah. Elongasi dilakukan oleh DNA polymerase, template hanya dibaca.');
+P('PCR','calc','Setelah 10 siklus ideal dari 1 molekul template, jumlah salinan adalah ...',['100','512','1.024','2.048'],2,'2^10 = 1.024.');
+P('PCR','tf','RT-PCR hanya dapat dilakukan secara konvensional.',0,1,'Salah. RT-PCR dapat konvensional maupun real-time.');
+P('PCR','mcq','Kelebihan real-time PCR dibanding konvensional adalah ...',['Tidak memerlukan primer','Hasil kualitatif dan kuantitatif tanpa elektroforesis','Tidak ada risiko kontaminasi','Tidak memerlukan template'],1,'Lebih cepat karena langkah elektroforesis tidak diperlukan.');
+P('PCR','dd','Gel @ cocok untuk fragmen besar, sedangkan gel @ cocok untuk fragmen kecil.',[['0,5%','2%'],['0,5%','2%']],[0,1],'Makin pekat gel, makin cocok untuk fragmen kecil.');
+P('PCR','ord','Susun tahapan elektroforesis gel agarose.',['Preparasi gel dan pasang sisir','Loading marker dan produk PCR yang dicampur loading buffer','Nyalakan listrik (running)','Staining DNA','Baca dengan UV transilluminator'],0,'DNA bergerak dari katoda ke anoda.');
+P('ELISA','rs','S1: Indirect ELISA lebih sensitif daripada direct.|S2: Antibodi sekunder berenzim mengamplifikasi sinyal.',0,0,'Keduanya benar dan berhubungan. Kekurangannya cross-reactivity lebih tinggi.');
+P('ELISA','mcq','Yang BUKAN prinsip dasar ELISA adalah ...',['Imunologi','Adsorpsi','Katalitik enzim','Hibridisasi asam nukleat'],3,'Tiga prinsip: imunologi, adsorpsi, dan katalitik enzim.');
+P('ELISA','calc','OD kontrol negatif 0,10, kontrol positif 0,90, sampel 0,26. S/P ratio adalah ...',['0,16','0,20','0,29','0,52'],1,'(0,26 - 0,10) / (0,90 - 0,10) = 0,20.');
+P('ELISA','tf','Pada indirect ELISA, warna yang makin pekat menunjukkan antibodi makin banyak.',0,0,'Benar.');
+P('ELISA','mcq','ELISA dikembangkan sebagai alternatif radioimmunoassay karena RIA ...',['Kurang spesifik','Bermasalah pada biosafety karena radioaktif','Tidak memakai antibodi','Tidak bisa dibaca'],1,'ELISA memakai enzim dan kolorimetri.');
+P('TAB','mcq','Pengaturan inokulasi ND yang benar adalah ...',['0,1 mL, jarum 45° ke arah ventral allantois','1 mL, 90°','0,5 mL, 0°','0,1 mL ke arah dorsal'],0,'Lubang dibuat di atas air sac.');
+P('TAB','rs','S1: Praktikum memakai telur SPF.|S2: Telur SPF tidak memiliki antibodi atau patogen yang mengganggu replikasi virus.',0,0,'Keduanya benar dan berhubungan.');
+P('TAB','tf','Infeksi ND pada TAB menyebabkan kekerdilan, hemoragi, dan kematian embrio.',0,0,'Benar.');
+P('TAB','mcq','Pengecekan kontaminasi suspensi virus memakai plat agar darah selama 24 jam bertujuan untuk ...',['Menghitung titer','Mendeteksi kontaminasi bakteri','Membunuh virus','Mengawetkan suspensi'],1,'Suspensi tercemar tidak boleh diinokulasikan.');
+P('TAB','mcq','Suspensi virus untuk penyimpanan 2-3 minggu disimpan pada ...',['4 °C','-20 °C','37 °C','Suhu ruang'],1,'4 °C hanya untuk 24 jam.');
+P('TAB','dd','Rute @ dipakai untuk fowl pox, sedangkan rute @ untuk ND.',[['CAM','allantois','yolk'],['CAM','allantois','yolk']],[0,1],'Pox: CAM 10-13 hari. ND: allantois 10-12 hari.');
+P('HA/HI/AGPT','plate','Plate HA. '+PL+' Titer HA adalah ...',['2^8','2^9 = 512 HAU','2^10','2^3'],1,'Aglutinasi terakhir sumuran 9, jadi 2^9 = 512.','AAAAAAAAABBB');
+P('HA/HI/AGPT','plate','Plate HA. '+PL+' Titer HA adalah ...',['2^3','2^4 = 16 HAU','2^5','2^8'],1,'Aglutinasi terakhir sumuran 4, jadi 2^4 = 16.','AAAABBBBBBBB');
+P('HA/HI/AGPT','plate','Plate HI (rumus 2^(n-1)). '+PL+' Titer HI adalah ...',['2^5','2^4 = 16','2^6','2^7'],1,'Endapan terakhir sumuran 5, jadi 2^4 = 16.','BBBBBAAAAAAB');
+P('HA/HI/AGPT','plate','Plate HI (rumus 2^(n-1)). '+PL+' Titer HI adalah ...',['2^10','2^9 = 512','2^11','2^8'],1,'Endapan terakhir sumuran 10, jadi 2^9 = 512.','BBBBBBBBBBAB');
+P('HA/HI/AGPT','plate','Plate HA berikut. '+PL+' Interpretasi yang tepat adalah ...',['Titer 2^12','Tidak ada aglutinasi, antigen tidak mengandung virus aktif atau hasil HA negatif','Uji tidak valid','Titer 2^1'],1,'Kontrol eritrosit valid (endapan), tetapi sampel tidak beraglutinasi.','BBBBBBBBBBBB');
+P('HA/HI/AGPT','rs','S1: Kontrol negatif HA cepat tidak boleh beraglutinasi.|S2: Cairan allantois normal tidak mengandung virus yang beraglutinasi.',0,0,'Kontrol negatif berfungsi sebagai pembanding.');
+P('HA/HI/AGPT','tf','Post-zone pada AGPT terjadi karena antibodi berlebih.',0,1,'Salah. Post-zone antigen berlebih, pro-zone antibodi berlebih.');
+P('HA/HI/AGPT','mcq','HI cepat dinyatakan positif apabila ...',['Sampel beraglutinasi','Sampel tidak beraglutinasi dan kontrol negatif beraglutinasi','Kontrol negatif tidak beraglutinasi','Keduanya mengendap'],1,'Antibodi menetralisir hemaglutinin sehingga tidak ada agregat pada sampel.');
+P('HA/HI/AGPT','mcq','Konsentrasi agarose pada media AGPT adalah ...',['0,3%','3%','8,5%','0,1%'],0,'NaCl 8,5%, PBS 0,1%, fenol 0,1%.');
+P('HA/HI/AGPT','calc','PCV eritrosit pekat 50%. Untuk 20 mL eritrosit 1% diperlukan eritrosit pekat sebanyak ...',['0,2 mL','0,4 mL','1 mL','2,5 mL'],1,'V1 = (1% x 20) / 50% = 0,4 mL.');
+P('HA/HI/AGPT','mcq','Reseptor pada permukaan RBC yang diikat hemaglutinin virus adalah ...',['Sialic acid','Glukosa','Kolesterol','Fibrinogen'],0,'Pengikatan membentuk lattice aglutinasi.');
+const S={},R={};let L=[],c=0;
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+$('ft').innerHTML='<option value="">Semua tipe</option>'+Object.keys(T).map(k=>`<option value="${k}">${T[k]}</option>`).join('');
+$('fm').innerHTML='<option value="">Semua materi</option>'+MM.map(k=>`<option>${k}</option>`).join('');
+function build(){const t=$('ft').value,m=$('fm').value;L=Q.map((_,i)=>i).filter(i=>(!t||Q[i].t==t)&&(!m||Q[i].m==m));if($('md').value=='Acak')shuf(L);c=0;draw()}
+['md','ft','fm'].forEach(i=>$(i).onchange=build);
+function go(k){if(k>=0&&k<L.length){c=k;draw()}}
+function ck(j){const i=L[c],q=Q[i];let r;
+if(q.t=='ord'){const s=S[i]||[];r={ok:s.length==q.o.length&&s.every((v,k)=>v==k)}}
+else if(q.t=='dd'){const v=q.o.map((_,n)=>+$('s'+n).value);r={ok:v.every((x,n)=>x==q.a[n]),v}}
+else r={ok:j==q.a,v:j};R[i]=r;draw()}
+function tg(j){const i=L[c],s=S[i]=S[i]||[],x=s.indexOf(j);x<0?s.push(j):s.splice(x,1);draw()}
+const plate=p=>'<div class="pl">'+[...p].map((x,k)=>`<div><i class="w ${x=='A'?'ag':'bt'}"></i><small>${k+1}</small></div>`).join('')+'</div>';
+function draw(){
+if(!L.length){$('app').textContent='Tidak ada soal.';return}
+const i=L[c],q=Q[i],r=R[i];let h=`<span class="tag">${T[q.t]} · ${q.m}</span><div class="q"><b>${c+1}.</b> `;
+if(q.t=='dd'){let k=0;h+=q.q.replace(/@/g,()=>{const n=k++;return `<select id="s${n}" ${r?'disabled':''}><option value="-1">pilih…</option>${q.o[n].map((x,j)=>`<option value="${j}" ${r&&r.v[n]==j?'selected':''}>${x}</option>`).join('')}</select>`})}
+else if(q.t=='rs'){const[a,b]=q.q.split('|');h+=`<br>${a}<br>${b}`}else h+=q.q;
+h+='</div>';if(q.t=='plate')h+=plate(q.x);
+if(q.t=='ord'){q.sh=q.sh||shuf(q.o.map((_,j)=>j));const s=S[i]||[];
+h+=q.sh.map(j=>`<button class="o ${s.includes(j)?'sel':''}" ${r?'disabled':''} onclick="tg(${j})">${s.includes(j)?(s.indexOf(j)+1)+'. ':''}${q.o[j]}</button>`).join('');
+if(!r)h+=`<button class="go" onclick="ck()">Cek urutan</button><button class="gh" onclick="S[${i}]=[];draw()">Ulang</button>`}
+else if(q.t=='dd'){if(!r)h+='<button class="go" onclick="ck()">Cek jawaban</button>'}
+else h+=q.o.map((x,j)=>`<button class="o ${r?(j==q.a?'ok':r.v==j?'no':''):''}" ${r?'disabled':''} onclick="ck(${j})">${String.fromCharCode(65+j)}. ${x}</button>`).join('');
+if(r)h+=`<div class="ex ${r.ok?'g':'b'}">${r.ok?'🌸 Benar!':'💔 Belum tepat.'}<br>${q.t=='ord'?'<b>Urutan benar:</b> '+q.o.map((x,k)=>(k+1)+'. '+x).join(' → ')+'<br>':''}${q.e}</div>`;
+$('app').innerHTML=h;
+$('gr').innerHTML=L.map((x,k)=>`<b class="${R[x]?R[x].ok?'ok':'no':''} ${k==c?'cur':''}" onclick="go(${k})">${k+1}</b>`).join('');
+const d=Object.values(R);$('sc').textContent=`⭐ ${d.filter(x=>x.ok).length}/${d.length} benar · ${Q.length} soal`}
+build();
+</script></body></html>
